@@ -1,5 +1,12 @@
 // The pinned note shown at the top of Today, in every view.
 export const PINNED_NOTE = {
-  text: 'hey, welcome in, hope this helps',
-  from: 'lime', // shown after the note as " -lime"
+  // Shown exactly as written, signature included.
+  text: 'hey, welcome in, hope this helps -lime',
+  from: '',
+};
+
+// Shown on their birthday (if they've added it in Settings), with a little confetti once.
+export const BIRTHDAY_NOTE = {
+  text: 'happy birthday! hope today is easy, sweet and full of good people -lime',
+  from: '',
 };

@@ -52,7 +52,7 @@ export const MODELS = {
   },
   events: {
     // icsUid: the event's id in another calendar it was imported from, so re-imports don't duplicate.
-    defaults: { title: '', start: null, end: null, allDay: false, kind: 'event', unusual: false, notes: '', location: '', icsUid: null },
+    defaults: { title: '', start: null, end: null, allDay: false, kind: 'event', unusual: false, notes: '', location: '', icsUid: null, countdown: false },
     validate: (r) => {
       const e = validateBase(r);
       if (!isStr(r.title) || !r.title.trim()) e.push('title is empty');

@@ -10,6 +10,9 @@
   import NudgeCard from '../selfcare/NudgeCard.svelte';
   import WinsOnToday from '../selfcare/WinsOnToday.svelte';
   import YourEvening from '../evening/YourEvening.svelte';
+  import Birthday from '../welcome/Birthday.svelte';
+  import Countdowns from '../welcome/Countdowns.svelte';
+  import WindDown from '../welcome/WindDown.svelte';
   import { prefs, persist } from '../../data/prefs.svelte.js';
   import { localDate } from '../../data/ids.js';
   import { isEvening, reviewDue } from '../evening/evening.js';
@@ -30,7 +33,9 @@
 
 <div class="stack">
   <PinnedNote />
+  <Birthday />
   <Greeting />
+  <WindDown />
   <PerspectiveCarousel />
   <NudgeCard />
   {#if review}
@@ -42,6 +47,7 @@
       </div>
     </section>
   {/if}
+  <Countdowns />
   <WinsOnToday />
   {#if evening}
     <YourEvening />

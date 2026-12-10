@@ -4,6 +4,9 @@ import { list, onChange } from '../data/repo.js';
 import { prefs } from '../data/prefs.svelte.js';
 import { weatherState } from '../features/weather/weather.svelte.js';
 import { computeAlerts, visibleAlerts } from './engine.js';
+import { holidaysBetween, holidayCountryOf } from '../data/holidays.js';
+import { localDate } from '../data/ids.js';
+import { addDays } from './time.js';
 import { loadAlertStates } from './alertState.js';
 
 // $state.raw: these are replaced wholesale, never edited in place.
@@ -33,7 +36,9 @@ async function loadData() {
 }
 
 export function recompute(now = new Date()) {
-  all = computeAlerts({ ...data, weather: $state.snapshot(weatherState.forecast) }, now, $state.snapshot(prefs.awareness));
+  const today = localDate(now);
+  const holidays = holidaysBetween(holidayCountryOf(prefs), today, addDays(today, 7));
+  all = computeAlerts({ ...data, holidays, weather: $state.snapshot(weatherState.forecast) }, now, $state.snapshot(prefs.awareness));
   visible = visibleAlerts(all, states, now);
   ready = true;
 }

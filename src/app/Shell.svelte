@@ -27,6 +27,8 @@
   import DecidePage from '../features/tools/DecidePage.svelte';
   import PlansPage from '../features/tools/PlansPage.svelte';
   import WhatsNew from '../features/more/WhatsNew.svelte';
+  import Tour from '../features/welcome/Tour.svelte';
+  import { SEASONS, seasonOf } from '../data/season.js';
   import { RELEASES } from '../content/changelog.js';
   import { awareness, startAwareness } from '../awareness/awareness.svelte.js';
   import { alertsForView } from '../awareness/engine.js';
@@ -35,7 +37,7 @@
   const pages = {
     '/': Dashboard, '/tasks': TasksPage, '/calendar': CalendarPage, '/people': PeoplePage, '/bills': BillsPage, '/care': CarePage,
     '/perspective': PerspectivePage, '/inbox': Inbox, '/settings': Settings, '/alerts': AlertsPage, '/record': RecordView, '/more': MorePage, '/reset': ResetPage, '/week': WeekPage,
-    '/tools': ToolsPage, '/lists': ListsPage, '/meals': MealsPage, '/habits': HabitsPage, '/templates': TemplatesPage, '/decide': DecidePage, '/plans': PlansPage, '/whats-new': WhatsNew,
+    '/tools': ToolsPage, '/lists': ListsPage, '/meals': MealsPage, '/habits': HabitsPage, '/templates': TemplatesPage, '/decide': DecidePage, '/plans': PlansPage, '/whats-new': WhatsNew, '/capture': Dashboard,
   };
   const barItems = [...NAV.filter((n) => n.bar), MORE];
   // On phones, pages not in the bar count as "More", so the bar still shows where you are.
@@ -47,11 +49,13 @@
   // Each area gets a gentle tint in its own colour, so you can tell at a glance where you are.
   const areaColor = $derived(viewState.view === 'everything' ? 'var(--primary)' : prefs.areaColors[viewState.view]);
   const tint = $derived(viewState.view === 'everything' ? '0%' : '8%');
+  // A gentle seasonal accent (Settings can turn it off).
+  const season = $derived(prefs.seasonal ? SEASONS[seasonOf(new Date(), prefs.hemisphere)].color : 'var(--primary)');
 </script>
 
-<div class="layout" data-area={viewState.view} style:--area={areaColor} style:--tint={tint}>
+<div class="layout" data-area={viewState.view} style:--area={areaColor} style:--tint={tint} style:--season={season}>
   <nav class="sidebar" aria-label="Main">
-    <div class="brand">Daily Planner</div>
+    <div class="brand"><span class="seasondot" aria-hidden="true"></span>Daily Planner</div>
     {#each NAV as item}
       <a href={'#' + item.path} class="navlink" aria-current={route.path === item.path ? 'page' : undefined}>
         <Icon name={item.icon} /> {item.label}
@@ -101,6 +105,8 @@
     {/each}
   </nav>
 </div>
+
+{#if !prefs.tourDone}<Tour />{/if}
 
 <style>
   .sidebar { display: none; }
@@ -161,6 +167,7 @@
     .ver { margin-left: auto; white-space: nowrap; font-size: 0.72rem; font-weight: 600; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; }
     .ver.fresh { color: var(--surface); background: var(--accent); border-color: var(--accent); }
     .navsep { border-top: 1px solid var(--border); margin: var(--space-2) var(--space-3); }
+    .seasondot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--season); margin-right: 8px; vertical-align: middle; }
     .brand { font-family: var(--font-serif); font-size: 1.25rem; padding: 0 var(--space-3) var(--space-4); }
     .navlink {
       display: flex; align-items: center; gap: var(--space-3);

@@ -46,7 +46,7 @@ export function computeAlerts(data, now = new Date(), settings = {}) {
   // Rules get a frozen COPY: they can read everything and change nothing.
   const snapshot = deepFreeze(structuredClone({
     tasks: data.tasks ?? [], events: data.events ?? [], people: data.people ?? [],
-    bills: data.bills ?? [], weather: data.weather ?? null,
+    bills: data.bills ?? [], weather: data.weather ?? null, holidays: data.holidays ?? [],
   }));
   const ctx = { now, today: localDate(now), settings: { ...DEFAULT_SETTINGS, ...settings } };
   const byKey = new Map();

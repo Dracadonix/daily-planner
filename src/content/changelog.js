@@ -1,8 +1,30 @@
 // Patch notes shown in the app under "What's new". Newest first.
 // Keep CHANGELOG.md in the repo in step with this.
-export const APP_VERSION_LABEL = '1.1';
+export const APP_VERSION_LABEL = '1.2';
 
 export const RELEASES = [
+  {
+    version: '1.2',
+    date: '2026-12-10',
+    title: 'Special days and calm touches',
+    sections: [
+      { heading: 'Special days', items: [
+        'Public holidays on the calendar (US, UK, Canada or Australia), worked out on your phone with no internet needed. Pick your country, or turn them off, in Settings.',
+        'A holiday tomorrow now shows up in the "unusual day" heads-up.',
+        'Birthday mode: add your birthday in Settings for a little celebration on the day.',
+        'Countdowns: tick "Count down to this on Today" on any event to see the days tick down.',
+      ] },
+      { heading: 'Calm touches', items: [
+        'A seasonal accent colour that shifts with the time of year (northern or southern hemisphere).',
+        'Bedtime wind-down: set a bedtime and a quiet card appears 45 minutes before, with a breathing circle and a link to close the day.',
+        'A short welcome tour for new people. You can see it again from Settings.',
+      ] },
+      { heading: 'Little things', items: [
+        'Home-screen shortcuts: press and hold the app icon (on phones that support it) for Quick capture, Tasks, Calendar and Care.',
+        'The pinned note now reads as one piece, signature included.',
+      ] },
+    ],
+  },
   {
     version: '1.1',
     date: '2026-12-10',

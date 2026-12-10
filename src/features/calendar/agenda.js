@@ -7,7 +7,7 @@ import { nextBirthday } from '../../awareness/rules/people.js';
  * Returns [{ date, items: [{ kind, title, time, allDay, unusual, href, id }] }]
  * for dates from `from` to `to` (inclusive, YYYY-MM-DD), sorted by date then time.
  */
-export function buildAgenda(events, people, from, to) {
+export function buildAgenda(events, people, from, to, holidays = []) {
   const byDate = new Map();
   const add = (date, item) => {
     if (date < from || date > to) return;
@@ -31,6 +31,9 @@ export function buildAgenda(events, people, from, to) {
         unusual: false, href: `#/record/people/${encodeURIComponent(p.id)}` });
       d = nextBirthday(p.birthday, addDays(d, 1));
     }
+  }
+  for (const h of holidays) {
+    add(h.date, { id: `hol-${h.date}-${h.name}`, kind: 'holiday', title: h.name, allDay: true, area: 'shared', unusual: false, href: null, publicHoliday: true });
   }
   return [...byDate.entries()]
     .sort(([a], [b]) => a.localeCompare(b))

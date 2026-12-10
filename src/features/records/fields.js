@@ -32,6 +32,7 @@ export const FIELDS = {
     { key: 'time', label: 'Starts', type: 'time', show: (v) => !v.allDay },
     { key: 'endTime', label: 'Ends (optional)', type: 'time', show: (v) => !v.allDay },
     { key: 'location', label: 'Where (optional)', type: 'text' },
+    { key: 'countdown', label: 'Count down to this on Today', type: 'checkbox' },
     { key: 'unusual', label: 'Flag as an unusual day (heads-up the day before)', type: 'checkbox' },
     { key: 'area', label: 'Area', type: 'select', options: AREA_OPTS },
     { key: 'notes', label: 'Notes', type: 'textarea' },
@@ -101,7 +102,7 @@ export function fromForm(store, v) {
     return { patch: {
       title: v.title.trim(), kind: v.kind, allDay: !!v.allDay, unusual: !!v.unusual,
       start: start.toISOString(), end: end ? end.toISOString() : null, area: v.area, notes: v.notes ?? '',
-      location: (v.location ?? '').trim(),
+      location: (v.location ?? '').trim(), countdown: !!v.countdown,
     } };
   }
   if (store === 'people') {

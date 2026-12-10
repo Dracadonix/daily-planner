@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import { prefs } from '../../data/prefs.svelte.js';
   import { NUDGES } from '../../content/selfcare.js';
+  import Breathe from '../../components/Breathe.svelte';
   import { pickNudge, markShown, markAnswered, loadNudgeLog, saveNudgeLog } from './nudges.js';
 
   let nudge = $state(null);
@@ -36,8 +37,7 @@
     <p class="text">{nudge.text}</p>
     {#if nudge.kind === 'mindful'}
       {#if breathing}
-        <div class="breathe" aria-hidden="true"><span></span></div>
-        <p class="small muted center">Breathe in as the circle grows, out as it shrinks.</p>
+        <Breathe />
       {/if}
       <button class="link" onclick={() => (breathing = !breathing)} aria-pressed={breathing}>
         {breathing ? 'Stop breathing circle' : 'Breathe with me'}
@@ -55,13 +55,5 @@
   .kicker { font-size: var(--text-sm); color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 var(--space-1); }
   .text { font-size: 1.1rem; margin-bottom: var(--space-3); }
   .link { background: none; border: 0; padding: 0; min-height: 0; color: var(--primary); font-weight: 600; margin-bottom: var(--space-3); }
-  .center { text-align: center; }
-  .breathe { display: grid; place-items: center; height: 150px; }
-  .breathe span {
-    width: 60px; height: 60px; border-radius: 50%;
-    background: color-mix(in srgb, var(--primary) 35%, transparent);
-    animation: breathe 10s ease-in-out infinite;
-  }
-  @keyframes breathe { 0%, 100% { transform: scale(1); } 40% { transform: scale(2.2); } 55% { transform: scale(2.2); } }
-  @media (prefers-reduced-motion: reduce) { .breathe span { animation-duration: 20s; } }
+
 </style>

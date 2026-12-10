@@ -3,6 +3,16 @@
   import { create } from '../../data/repo.js';
   import { areaForNewRecord } from '../../data/areas.js';
   import { viewState } from '../../app/view.svelte.js';
+  import { route } from '../../app/router.svelte.js';
+
+  // Opened from the home-screen "Quick capture" shortcut: jump straight to typing.
+  let input;
+  $effect(() => {
+    if (route.path === '/capture' && input) {
+      input.focus();
+      input.scrollIntoView({ block: 'center' });
+    }
+  });
 
   let text = $state('');
   let saved = $state('');
@@ -20,7 +30,7 @@
 
 <form class="capture" onsubmit={save}>
   <label for="capture" class="visually-hidden">Quick capture</label>
-  <input id="capture" bind:value={text} placeholder="Jot a thought or to-do…" autocomplete="off" />
+  <input id="capture" bind:this={input} bind:value={text} placeholder="Jot a thought or to-do…" autocomplete="off" />
   <button class="primary" type="submit" disabled={!text.trim()}>Save</button>
 </form>
 <p class="small muted status" role="status">{saved}</p>

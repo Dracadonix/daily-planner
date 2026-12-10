@@ -18,6 +18,14 @@ export const DEFAULT_PREFS = {
   decisions: {},
   // The newest patch notes this person has opened (for the "New" marker).
   lastSeenVersion: null,
+  // 1.2: welcome tour, birthday mode, bedtime wind-down, seasonal accent, holidays.
+  tourDone: false,
+  birthday: null, // 'MM-DD', optional, for birthday mode
+  confettiYear: null, // confetti plays once per birthday
+  bedtime: null, // 'HH:MM' or null (off)
+  seasonal: true,
+  hemisphere: 'north',
+  holidayCountry: null, // null = guess from the device language; 'none' = off
   lastBackupAt: null,
   lastGreetingId: null,
   // Weather is off until the person turns it on. Coordinates are rounded to ~10 km.
@@ -49,6 +57,8 @@ export function loadPrefs() {
   try {
     const saved = JSON.parse(storage.getItem(KEY) ?? '{}');
     const out = { ...structuredClone(DEFAULT_PREFS), ...saved };
+    // People who set up before the welcome tour existed don't need it now.
+    if (saved.setupDone && saved.tourDone === undefined) out.tourDone = true;
     // Settings groups added later get their new keys filled in.
     out.selfCare = { ...DEFAULT_PREFS.selfCare, ...saved.selfCare, kinds: { ...DEFAULT_PREFS.selfCare.kinds, ...saved.selfCare?.kinds } };
     return out;

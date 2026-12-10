@@ -49,7 +49,8 @@ See [CHANGELOG.md](CHANGELOG.md) for patch notes (also in the app under *What's 
 | ✅ | **Foundation:** Today screen, areas, A Little Perspective, backups, offline | Live |
 | ✅ | **Gentle Awareness:** heads-ups, bell, Next up, weather | Live |
 | ✅ | **Tools and self-care:** tasks, calendar, people, bills, repeating tasks, Wins Jar, mood, journal prompts, focus timer, nudges, end of day, evening mode, weekly review, lists, meals, habits, templates, decide for me, plan with friends, calendar import/export | Live (v1.1) |
-| ⏳ | **Polish:** accessibility, color themes, real-device testing | Planned |
+| ✅ | **Special days and calm touches:** public holidays, birthday mode, countdowns, seasonal accent, bedtime wind-down, welcome tour, home-screen shortcuts, accessibility pass | Live (v1.2) |
+| ⏳ | **Real-device testing** on phones | In progress |
 
 ---
 

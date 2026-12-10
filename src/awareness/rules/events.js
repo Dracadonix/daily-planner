@@ -56,11 +56,17 @@ export function upcomingEvents({ events }, { now, settings }) {
     });
 }
 
-export function unusualTomorrow({ events }, { today, settings }) {
+export function unusualTomorrow({ events, holidays = [] }, { today, settings }) {
   const tomorrow = addDays(today, 1);
   const reasons = [];
   const ids = [];
   const areas = new Set();
+  // Public holidays (from Settings) count too. They belong to every area.
+  const publicHoliday = holidays.find((h) => h.date === tomorrow);
+  if (publicHoliday) {
+    reasons.push(`${publicHoliday.name} (public holiday)`);
+    areas.add('shared');
+  }
   for (const e of events.filter((x) => live(x) && localDate(new Date(x.start)) === tomorrow)) {
     let why = null;
     if (e.kind === 'trip') why = `${e.title} (trip)`;
@@ -80,9 +86,9 @@ export function unusualTomorrow({ events }, { today, settings }) {
     section: 'ahead',
     title: 'Tomorrow is a bit different',
     detail: `Heads up: ${reasons.join('; ')}.`,
-    record: { store: 'events', id: ids[0] },
+    record: ids.length ? { store: 'events', id: ids[0] } : null,
     areas: [...areas],
-    fingerprint: ids.sort().join('|'),
+    fingerprint: [...ids.sort(), publicHoliday?.name ?? ''].join('|'),
     sort: tomorrow,
   }];
 }

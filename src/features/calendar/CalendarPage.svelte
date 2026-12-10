@@ -9,6 +9,7 @@
   import { prefs } from '../../data/prefs.svelte.js';
   import RecordForm from '../records/RecordForm.svelte';
   import { buildAgenda } from './agenda.js';
+  import { holidaysBetween, holidayCountryOf } from '../../data/holidays.js';
   import AddToCalendar from './AddToCalendar.svelte';
   import ImportExport from './ImportExport.svelte';
 
@@ -21,6 +22,7 @@
   const from = $derived(showPast ? addDays(today, -30) : today);
   const agenda = $derived(buildAgenda(
     filterByView(events.items, viewState.view), filterByView(people.items, viewState.view), from, addDays(today, range),
+    holidaysBetween(holidayCountryOf(prefs), from, addDays(today, range)),
   ));
   const ICON = { birthday: '🎂', trip: '🧳', holiday: '🎉', event: '' };
   const dayLabel = (d) => (d === today ? 'Today' : d === addDays(today, 1) ? 'Tomorrow' : shortDate(d));
@@ -64,11 +66,15 @@
       {#each day.items as it (it.id)}
         <li class="card item">
           <span class="when">{it.allDay ? 'All day' : timeOf(it.start)}{it.end && !it.allDay ? `–${timeOf(it.end)}` : ''}</span>
-          <a href={it.href} class="title">
-            <span class="area-dot" style:background={prefs.areaColors[it.area]}></span>
-            {#if ICON[it.kind]}<span aria-hidden="true">{ICON[it.kind]}</span>{/if}
-            {it.title}
-          </a>
+          {#if it.href}
+            <a href={it.href} class="title">
+              <span class="area-dot" style:background={prefs.areaColors[it.area]}></span>
+              {#if ICON[it.kind]}<span aria-hidden="true">{ICON[it.kind]}</span>{/if}
+              {it.title}
+            </a>
+          {:else}
+            <span class="title"><span aria-hidden="true">🎉</span> {it.title} <span class="small muted">· public holiday</span></span>
+          {/if}
           {#if it.unusual}<span class="flag small">Unusual day</span>{/if}
         </li>
       {/each}

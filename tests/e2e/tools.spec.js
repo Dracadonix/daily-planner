@@ -92,7 +92,7 @@ test('calendar: add an event, see it on Today, and birthdays from People show up
   await page.getByLabel('Ends (optional)').fill('23:50');
   await page.getByRole('button', { name: 'Add', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
-  await expect(page.locator('main .item')).toContainText('Dentist');
+  await expect(page.locator('main .item', { hasText: 'Dentist' })).toBeVisible();
 
   await nav(page, 'People');
   await page.getByRole('button', { name: 'Add someone' }).click();

@@ -7,7 +7,7 @@ import { emitChange } from '../data/repo.js';
 import { newId, nowIso } from '../data/ids.js';
 
 export const BACKUP_APP = 'daily-planner';
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 const BACKED_UP_STORES = [...RECORD_STORES, 'perspectiveLog', 'alertState'];
 const KEEP_SNAPSHOTS = 3;
 

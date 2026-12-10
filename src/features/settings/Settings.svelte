@@ -4,6 +4,7 @@
   import BackupPanel from './BackupPanel.svelte';
   import WeatherSettings from './WeatherSettings.svelte';
   import SelfCareSettings from './SelfCareSettings.svelte';
+  import SpecialSettings from './SpecialSettings.svelte';
   import { onMount } from 'svelte';
 
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -67,6 +68,8 @@
       {/each}
     </div>
   </section>
+
+  <SpecialSettings />
 
   <SelfCareSettings />
 

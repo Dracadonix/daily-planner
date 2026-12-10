@@ -5,7 +5,7 @@ import { setup, capture, area } from './helpers.js';
 test('first run asks for a name, then shows the dashboard in order', async ({ page }) => {
   await setup(page, 'Robin');
   const main = page.locator('main');
-  await expect(main.getByLabel('Pinned note')).toContainText('"hey, welcome in, hope this helps" -lime');
+  await expect(main.getByLabel('Pinned note')).toHaveText('"hey, welcome in, hope this helps -lime"');
   await expect(main.getByRole('heading', { level: 1 })).toContainText('Robin');
   await expect(main.locator('blockquote cite')).not.toBeEmpty();
   await expect(main.getByRole('complementary', { name: 'Privacy' })).toContainText('stays only on this device');

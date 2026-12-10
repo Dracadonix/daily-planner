@@ -2,6 +2,23 @@
 
 The same notes appear in the app under **What's new**.
 
+## 1.2 · December 2026 · Special days and calm touches
+
+### Special days
+- **Public holidays** on the calendar for the US, UK, Canada or Australia. They're worked out on your phone, so no internet is needed. Pick your country, or turn them off, in Settings.
+- A holiday tomorrow now shows up in the "unusual day" heads-up.
+- **Birthday mode.** Add your birthday in Settings for a little celebration on the day.
+- **Countdowns.** Tick "Count down to this on Today" on any event to see the days tick down.
+
+### Calm touches
+- A **seasonal accent colour** that shifts with the time of year (northern or southern hemisphere).
+- **Bedtime wind-down.** Set a bedtime and a quiet card appears 45 minutes before, with a breathing circle and a link to close the day.
+- A short **welcome tour** for new people. You can see it again from Settings.
+
+### Little things
+- **Home-screen shortcuts.** Press and hold the app icon (on phones that support it) for Quick capture, Tasks, Calendar and Care.
+- The pinned note now reads as one piece, signature included.
+
 ## 1.1 · December 2026 · Tools, care and a calmer evening
 
 ### Plan your days

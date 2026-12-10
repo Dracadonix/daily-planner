@@ -16,7 +16,7 @@ export const NAV = [
   { path: '/settings', label: 'Settings', icon: 'gear' },
 ];
 export const MORE = { path: '/more', label: 'More', icon: 'more' };
-const PAGES = [...NAV.map((n) => n.path), '/alerts', '/more', '/reset', '/week', '/lists', '/meals', '/habits', '/templates', '/decide', '/plans', '/whats-new'];
+const PAGES = [...NAV.map((n) => n.path), '/alerts', '/more', '/reset', '/week', '/lists', '/meals', '/habits', '/templates', '/decide', '/plans', '/whats-new', '/capture'];
 const RECORD = /^\/record\/(tasks|events|people|bills)\/([^/]+)$/;
 
 export function parse(hash) {
