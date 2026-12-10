@@ -2,6 +2,10 @@
 
 The same notes appear in the app under **What's new**.
 
+## 1.4.2 · December 2026 · Minor bug fixes
+
+- Minor bug fixes.
+
 ## 1.4.1 · December 2026 · Minor bug fixes
 
 - Minor bug fixes and small polish.

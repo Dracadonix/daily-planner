@@ -58,7 +58,7 @@ See [CHANGELOG.md](CHANGELOG.md) for patch notes (also in the app under *What's 
 | ✅ | **Special days and calm touches:** public holidays, birthday mode, countdowns, seasonal accent, bedtime wind-down, welcome tour, home-screen shortcuts, accessibility pass | Live (v1.2) |
 | ✅ | **Works everywhere:** older phones, iPad fixes, morning start time, a friendly message instead of a blank page | Live (v1.2.2) |
 | ✅ | **Around the world:** holidays for 24 countries, calm colour themes | Live (v1.3) |
-| ✅ | **Your year:** year in review, special-day greetings, daily "you showed up", dark in the evening | Live (v1.4.1) |
+| ✅ | **Your year:** year in review, special-day greetings, daily "you showed up", dark in the evening | Live (v1.4.2) |
 | ⏳ | **Real-device testing** on more phones | In progress |
 
 ---

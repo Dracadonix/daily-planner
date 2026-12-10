@@ -10,3 +10,6 @@ export const BIRTHDAY_NOTE = {
   text: 'happy birthday! hope today is easy, sweet and full of good people -lime',
   from: '',
 };
+
+// Shown instead when the person's name is lime.
+export const LIME_NOTE = { text: 'huh nice name -lime', from: '' };

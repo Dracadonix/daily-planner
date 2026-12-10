@@ -1,11 +1,14 @@
 <script>
-  import { PINNED_NOTE } from '../../content/pinned.js';
+  import { PINNED_NOTE, LIME_NOTE } from '../../content/pinned.js';
   import Icon from '../../components/Icon.svelte';
+  import { prefs } from '../../data/prefs.svelte.js';
+  import { isLime } from '../../data/palettes.js';
+  const note = $derived(isLime(prefs.name) ? LIME_NOTE : PINNED_NOTE);
 </script>
 
 <section class="pinned" aria-label="Pinned note">
   <span class="heart"><Icon name="heart" size={16} /></span>
-  <p>"{PINNED_NOTE.text}"{#if PINNED_NOTE.from}{" "}<span class="from">-{PINNED_NOTE.from}</span>{/if}</p>
+  <p>"{note.text}"{#if note.from}{" "}<span class="from">-{note.from}</span>{/if}</p>
 </section>
 
 <style>
