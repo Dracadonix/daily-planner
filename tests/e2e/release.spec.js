@@ -50,15 +50,15 @@ test('after adding an event, the app offers (never forces) adding it to the phon
   await expect(prompt).toBeHidden();
 });
 
-test("what's new: in the sidebar with v1.2.2, marked New until opened", async ({ page }) => {
+test("what's new: in the sidebar with v1.3, marked New until opened", async ({ page }) => {
   await setup(page);
   const link = page.locator('.sidebar').getByRole('link', { name: /What's new/ });
-  await expect(link).toContainText('New v1.2.2');
+  await expect(link).toContainText('New v1.3');
   await link.click();
   await expect(page.getByRole('heading', { level: 1, name: "What's new" })).toBeVisible();
-  await expect(page.getByText('Version 1.2.2')).toBeVisible();
+  await expect(page.getByText('Version 1.3')).toBeVisible();
   await expect(link).not.toContainText('New');
-  await expect(link).toContainText('v1.2.2');
+  await expect(link).toContainText('v1.3');
   // Phones: reachable from More.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('.bottombar').getByRole('link', { name: 'More' }).click();

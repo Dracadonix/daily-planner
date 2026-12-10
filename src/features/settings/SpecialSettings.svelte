@@ -53,7 +53,8 @@
       {#each COUNTRIES as c}<option value={c.id}>{c.label}</option>{/each}
       <option value="none">Don't show holidays</option>
     </select>
-    <p class="small muted">Worked out on this device, no internet needed. Holidays tomorrow get a heads-up. Days off can move when a holiday falls on a weekend.{#if !prefs.holidayCountry} (Guessed from your device: {COUNTRIES.find((c) => c.id === guessCountry())?.label}.){/if}</p>
+    <p class="small muted">Worked out on this device, no internet needed. Holidays tomorrow get a heads-up. Days off can move when a holiday falls on a weekend.{#if !prefs.holidayCountry} (Guessed from your device: {COUNTRIES.find((c) => c.id === guessCountry())?.label ?? 'none for your country yet'}.){/if}</p>
+    {#if COUNTRIES.find((c) => c.id === country)?.note}<p class="small muted">{COUNTRIES.find((c) => c.id === country).note}</p>{/if}
   </div>
 </section>
 

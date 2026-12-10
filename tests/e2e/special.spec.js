@@ -135,3 +135,27 @@ test('first run asks when mornings and evenings start, as simple lists', async (
   await expect(page.getByLabel('Morning starts at')).toHaveValue('08:00');
   await expect(page.getByLabel('Evening starts at')).toHaveValue('18:30');
 });
+
+test('colour themes: picking one changes the main colour and is remembered', async ({ page }) => {
+  await setup(page);
+  const primary = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--primary').trim());
+  expect(await primary()).toBe('#567557');
+  await page.goto('./#/settings');
+  await page.getByRole('group', { name: 'Colour theme' }).getByRole('button', { name: 'Lavender' }).click();
+  expect(await primary()).toBe('#6b5c8f');
+  await page.reload();
+  await expect(page.getByRole('group', { name: 'Colour theme' }).getByRole('button', { name: 'Lavender' })).toHaveAttribute('aria-pressed', 'true');
+  expect(await primary()).toBe('#6b5c8f');
+  await expect(page.getByRole('group', { name: 'Colour theme' }).getByRole('button', { name: 'Lime' })).toHaveCount(0);
+});
+
+test('a little surprise for someone called lime', async ({ page }) => {
+  await setup(page, 'lime');
+  await expect(page.getByText("oh hey, it's you")).toBeVisible();
+  await expect(page.locator('.shower .lime').first()).toBeAttached();
+  const primary = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--primary').trim());
+  expect(primary).toBe('#4a7420');
+  await page.reload();
+  await page.getByText("oh hey, it's you").waitFor();
+  await expect(page.locator('.shower')).toHaveCount(0); // once a day is plenty
+});

@@ -1,8 +1,26 @@
 // Patch notes shown in the app under "What's new". Newest first.
 // Keep CHANGELOG.md in the repo in step with this.
-export const APP_VERSION_LABEL = '1.2.2';
+export const APP_VERSION_LABEL = '1.3';
 
 export const RELEASES = [
+  {
+    version: '1.3',
+    date: '2026-12-10',
+    title: 'Holidays around the world, and colours to choose',
+    sections: [
+      { heading: 'Holidays around the world', items: [
+        'Public holidays for 24 countries: Australia, Austria, Belgium, Brazil, Canada, Denmark, France, Germany, India, Ireland, Italy, Japan, Mexico, the Netherlands, New Zealand, Norway, the Philippines, Poland, Portugal, South Africa, Spain, Sweden, the UK and the US. Still worked out on your phone, with no internet needed.',
+        'The app now guesses your country from your time zone, and shows no holidays rather than the wrong country\'s if it isn\'t sure. Change it any time in Settings.',
+      ] },
+      { heading: 'Colours', items: [
+        'Five calm colour themes in Settings: Sage, Sea, Lavender, Rose and Clay. Each works in light and dark mode.',
+        'Sage is a touch deeper, so text on it is easier to read.',
+      ] },
+      { heading: 'Little things', items: [
+        'A little surprise, for the right person.',
+      ] },
+    ],
+  },
   {
     version: '1.2.2',
     date: '2026-12-10',

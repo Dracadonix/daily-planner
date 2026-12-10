@@ -6,6 +6,8 @@
   import SelfCareSettings from './SelfCareSettings.svelte';
   import SpecialSettings from './SpecialSettings.svelte';
   import TimeSelect from '../../components/TimeSelect.svelte';
+  import { PALETTES, LIME, isLime } from '../../data/palettes.js';
+  import { paletteFor } from '../../app/theme.js';
   import { onMount } from 'svelte';
 
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -39,6 +41,13 @@
     <div class="row" role="group" aria-label="Theme">
       {#each [['system', 'Match device'], ['light', 'Light'], ['dark', 'Dark']] as [id, label]}
         <button class="chip" aria-pressed={prefs.theme === id} onclick={() => { prefs.theme = id; persist(); }}>{label}</button>
+      {/each}
+    </div>
+    <div class="row" role="group" aria-label="Colour theme">
+      {#each [...PALETTES, ...(isLime(prefs.name) ? [LIME] : [])] as p (p.id)}
+        <button class="chip swatch" style:--sw={p.light[0]} aria-pressed={paletteFor(prefs) === p.id} onclick={() => { prefs.palette = p.id; persist(); }}>
+          <span class="dot" aria-hidden="true"></span>{p.label}
+        </button>
       {/each}
     </div>
   </section>
@@ -99,6 +108,7 @@
 </div>
 
 <style>
+  .swatch .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--sw); display: inline-block; }
   .times { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3); }
   .colors { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .color { display: flex; align-items: center; gap: var(--space-2); font-weight: 500; }

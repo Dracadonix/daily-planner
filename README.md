@@ -24,7 +24,9 @@
 - **A little perspective.** 166 short messages in eight categories, from encouragement and humor to philosophy and Japanese and Chinese proverbs. Favorite the ones you like.
 - **Home, Work and Personal.** Switch views to see just one part of life. Each has its own color.
 - **Weather where you are** (optional). Today's forecast and an umbrella nudge, for your location or a city you choose.
-- **Quick capture.** Jot something down in one tap and sort it later.
+- **Special days.** Public holidays for 24 countries (worked out offline, with your country guessed from your time zone), countdowns to events you care about, and a little celebration on your birthday.
+- **Calm touches.** Five colour themes (Sage, Sea, Lavender, Rose, Clay) in light or dark, a seasonal accent colour, an optional bedtime wind-down card, and a short welcome tour.
+- **Quick capture.** Jot something down in one tap and sort it later. On phones that support it, press and hold the app icon for Quick capture, Tasks, Calendar and Care.
 - **Backups.** Save everything to a single file and restore it any time.
 - **Works offline** and installs like an app.
 
@@ -54,6 +56,7 @@ See [CHANGELOG.md](CHANGELOG.md) for patch notes (also in the app under *What's 
 | ✅ | **Tools and self-care:** tasks, calendar, people, bills, repeating tasks, Wins Jar, mood, journal prompts, focus timer, nudges, end of day, evening mode, weekly review, lists, meals, habits, templates, decide for me, plan with friends, calendar import/export | Live (v1.1) |
 | ✅ | **Special days and calm touches:** public holidays, birthday mode, countdowns, seasonal accent, bedtime wind-down, welcome tour, home-screen shortcuts, accessibility pass | Live (v1.2) |
 | ✅ | **Works everywhere:** older phones, iPad fixes, morning start time, a friendly message instead of a blank page | Live (v1.2.2) |
+| ✅ | **Around the world:** holidays for 24 countries, calm colour themes | Live (v1.3) |
 | ⏳ | **Real-device testing** on more phones | In progress |
 
 ---
@@ -116,7 +119,7 @@ tests/e2e       Playwright
 <summary><strong>Storage and migrations</strong></summary>
 
 - **IndexedDB** holds records (`captures`, `tasks`, `events`, `people`, `bills`, `entries` for self-care, `templates`, `lists`, `habits`, `meals`, `plans`) plus `perspectiveLog`, `alertState`, `snapshots` and `meta`.
-- **localStorage** holds small preferences: name, theme, area colors, weekday default view, morning and evening times, birthday, bedtime, holiday country, seasonal accent and hemisphere, weather place and heads-up timing.
+- **localStorage** holds small preferences: name, theme and colour theme, area colors, weekday default view, morning and evening times, birthday, bedtime, holiday country, seasonal accent and hemisphere, weather place and heads-up timing.
 - Every record has `id`, `area` (`home`, `work`, `personal`, `shared`), `createdAt`, `updatedAt`, `deletedAt` (soft delete) and `links`.
 - Switching area views only filters; it never moves or edits records. Shared items show in every view.
 - `SCHEMA_VERSION` lives in `src/data/db.js`. To change the data shape, bump it, add a numbered step to `MIGRATIONS`, and add a matching step to `BACKUP_MIGRATIONS` in `backup.js` so older backup files still restore.
@@ -160,7 +163,8 @@ tests/e2e       Playwright
 
 - `content/perspective.js` has 166 messages, each with a short note. Philosophy quotes use public-domain translations with chapter and verse, and each comes with a "Think about today" question. Proverbs show the original characters and a reading.
 - `content/greetings.js` holds sourced quotes about patience with difficult people.
-- `data/holidays.js` works out public holidays (US, UK, Canada, Australia) from rules such as "fourth Thursday of November" and the date of Easter, so no internet is needed. Add a country by adding its rules there.
+- `data/holidays.js` works out public holidays for 24 countries from rules such as "fourth Thursday of November" and the date of Easter, so no internet is needed. Add a country by adding its rules there, plus its time zones to `ZONES` and a line to `COUNTRIES` (with a `note` if some holidays can't be worked out ahead of time). Dates that are set each year, such as Eid or Chinese New Year, are left out rather than guessed.
+- `data/palettes.js` holds the colour themes. A unit test checks each one for readable contrast.
 - Commonly misattributed quotes are left out on purpose. If you add a quote, cite its exact source.
 
 </details>

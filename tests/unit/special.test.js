@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { easter, holidaysBetween, guessCountry } from '../../src/data/holidays.js';
+import { easter, holidaysBetween, guessCountry, COUNTRIES } from '../../src/data/holidays.js';
 import { seasonOf } from '../../src/data/season.js';
 import { isBirthday, countdowns, countdownWords, windDown } from '../../src/features/welcome/special.js';
 import { unusualTomorrow } from '../../src/awareness/rules/events.js';
@@ -35,9 +35,9 @@ describe('holidays', () => {
   it('ranges across years, off, and guessing', () => {
     expect(holidaysBetween('US', '2026-12-20', '2027-01-05').map((x) => x.date)).toEqual(['2026-12-25', '2027-01-01']);
     expect(holidaysBetween('none', '2026-01-01', '2026-12-31')).toEqual([]);
-    expect(guessCountry('en-GB')).toBe('GB');
-    expect(guessCountry('fr-FR')).toBe('US');
-    expect(guessCountry('')).toBe('US');
+    expect(guessCountry('en-GB', '')).toBe('GB');
+    expect(guessCountry('fr-FR', 'UTC')).toBe('FR');
+    expect(guessCountry('', '')).toBe('US');
   });
   it('a holiday tomorrow gets a heads-up', () => {
     const [a] = unusualTomorrow({ events: [], holidays: [{ date: '2026-12-25', name: 'Christmas Day' }] }, { today: '2026-12-24', settings: { earlyHour: 7 } });
@@ -86,5 +86,51 @@ describe('special moments', () => {
     storage.setItem('dp:prefs', JSON.stringify({}));
     expect(loadPrefs().tourDone).toBe(false);
     storage.removeItem('dp:prefs');
+  });
+});
+
+describe('more countries', () => {
+  const year = (c, y = 2026) => Object.fromEntries(holidaysBetween(c, `${y}-01-01`, `${y}-12-31`).map((x) => [x.name, x.date]));
+  it('Philippines 2026 matches the official proclamation', () => {
+    const h = year('PH');
+    expect(h['Maundy Thursday']).toBe('2026-04-02');
+    expect(h['Good Friday']).toBe('2026-04-03');
+    expect(h['Black Saturday']).toBe('2026-04-04');
+    expect(h['National Heroes Day']).toBe('2026-08-31');
+    expect(h['Rizal Day']).toBe('2026-12-30');
+  });
+  it('rule-based dates for a few countries', () => {
+    expect(year('NZ').Matariki).toBe('2026-07-10');
+    expect(year('NZ')['Labour Day']).toBe('2026-10-26');
+    expect(year('DE')['Ascension Day']).toBe('2026-05-14');
+    expect(year('DE')['Whit Monday']).toBe('2026-05-25');
+    expect(year('JP')['Vernal Equinox Day']).toBe('2026-03-20');
+    expect(year('JP')['Autumnal Equinox Day']).toBe('2026-09-23');
+    expect(year('IE')["St Brigid's Day"]).toBe('2026-02-02');
+    expect(year('IE', 2030)["St Brigid's Day"]).toBe('2030-02-01'); // 1 Feb 2030 is a Friday
+    expect(year('NL')["King's Day"]).toBe('2026-04-27');
+    expect(year('NL', 2025)["King's Day"]).toBe('2025-04-26'); // 27 April 2025 was a Sunday
+    expect(year('SE')['Midsummer Eve']).toBe('2026-06-19');
+    expect(year('IT')['St Francis of Assisi']).toBe('2026-10-04');
+    expect(year('IT', 2025)['St Francis of Assisi']).toBeUndefined();
+    expect(year('BR')['Carnival Tuesday']).toBe('2026-02-17');
+    expect(year('MX')['Constitution Day']).toBe('2026-02-02');
+  });
+  it('every country has rules, and every rule gives real dates', () => {
+    for (const { id } of COUNTRIES) {
+      const list = holidaysBetween(id, '2026-01-01', '2026-12-31');
+      expect(list.length, id).toBeGreaterThan(2);
+      for (const h of list) expect(Number.isNaN(new Date(`${h.date}T00:00:00`).getTime()), `${id} ${h.name}`).toBe(false);
+    }
+  });
+  it('guesses from the time zone first, and never shows another country by surprise', () => {
+    expect(guessCountry('en-US', 'Asia/Manila')).toBe('PH');
+    expect(guessCountry('en-US', 'Europe/Berlin')).toBe('DE');
+    expect(guessCountry('en-GB', '')).toBe('GB');
+    expect(guessCountry('en-US', 'America/New_York')).toBe('US');
+    expect(guessCountry('en-US', 'Asia/Singapore')).toBe('none');
+    expect(guessCountry('', '')).toBe('US');
+    expect(guessCountry('es-CO', 'America/Bogota')).toBe('none');
+    expect(guessCountry('en-US', 'America/Indiana/Indianapolis')).toBe('US');
   });
 });

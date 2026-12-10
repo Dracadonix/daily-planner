@@ -28,6 +28,8 @@
   import PlansPage from '../features/tools/PlansPage.svelte';
   import WhatsNew from '../features/more/WhatsNew.svelte';
   import Tour from '../features/welcome/Tour.svelte';
+  import LimeShower from '../features/welcome/LimeShower.svelte';
+  import { isLime } from '../data/palettes.js';
   import { SEASONS, seasonOf } from '../data/season.js';
   import { RELEASES } from '../content/changelog.js';
   import { awareness, startAwareness } from '../awareness/awareness.svelte.js';
@@ -107,6 +109,7 @@
 </div>
 
 {#if !prefs.tourDone}<Tour />{/if}
+{#if isLime(prefs.name)}<LimeShower />{/if}
 
 <style>
   .sidebar { display: none; }

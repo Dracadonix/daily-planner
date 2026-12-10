@@ -2,6 +2,19 @@
 
 The same notes appear in the app under **What's new**.
 
+## 1.3 · December 2026 · Holidays around the world, and colours to choose
+
+### Holidays around the world
+- **Public holidays for 24 countries:** Australia, Austria, Belgium, Brazil, Canada, Denmark, France, Germany, India, Ireland, Italy, Japan, Mexico, the Netherlands, New Zealand, Norway, the Philippines, Poland, Portugal, South Africa, Spain, Sweden, the UK and the US. They're still worked out on your phone, with no internet needed.
+- The app now guesses your country from your time zone. If it isn't sure, it shows no holidays rather than the wrong country's. You can change it any time in Settings.
+
+### Colours
+- **Five calm colour themes** in Settings: Sage, Sea, Lavender, Rose and Clay. Each works in light and dark mode.
+- Sage is a touch deeper, so text on it is easier to read.
+
+### Little things
+- A little surprise, for the right person.
+
 ## 1.2.2 · December 2026 · Your morning, your evening
 
 ### New
