@@ -1,0 +1,52 @@
+# Patch notes
+
+The same notes appear in the app under **What's new**.
+
+## 1.1 · December 2026 · Tools, care and a calmer evening
+
+### Plan your days
+- **Tasks** with three lists: Today, Waiting on someone and Later. Each task can have a due date, a follow-up and a priority, and tasks can repeat.
+- **Calendar** with plans, trips, holidays and birthdays, laid out day by day.
+- **Calendar import and export.** Bring events in from Google, Apple or Outlook as an .ics file, and export yours back the same way. Importing the same file twice makes no copies.
+- **Add to my calendar.** After you add an event, you can also add it to your phone's own calendar. This is optional.
+- **People** (birthdays, gift ideas, "talked today") and **Bills** (monthly, yearly renewals, one-off).
+- Open anything to edit it. Inbox notes can become tasks.
+
+### Gentle heads-ups
+- A bell that notices:
+  - overdue tasks and follow-ups
+  - double bookings
+  - birthdays and bills
+  - things you've waited on for a while
+  - unusual days tomorrow
+- You can snooze, dismiss or mark each one handled. The app only suggests and never changes anything for you.
+- "Next up" on Today, and optional weather for where you are.
+
+### Take care of yourself
+- **Care** screen: a one-tap mood check, a Wins Jar you can shake, one good thing a day, a daily journal prompt and a focus timer.
+- Mindful moments and body nudges on Today. They show one at a time, at least 20 minutes apart, and you can change them in Settings.
+- On hard or busy days, a few of your wins come back to you.
+
+### End the day well
+- **End-of-day reset:** set your thoughts down, pick tomorrow's top three and close the day.
+- **Evening mode:** the day folds away and "Your evening" suggests cozy, social and just-for-you ideas.
+- **Weekly review** on Sundays.
+
+### Handy tools
+- Lists and notes you can share as text.
+- A meal plan that builds your grocery list.
+- Kind habit tracking, with no streaks.
+- Message templates.
+- "Decide for me".
+- A planner for get-togethers.
+
+### Little things
+- Home, Work and Personal each have their own colour tint.
+- Every quote was checked word for word against its source. A few were corrected and more were added.
+- On phones, a bottom bar holds Today, Tasks, Calendar, Inbox and More.
+
+## 1.0 · December 2026 · First version
+- Today screen with a pinned note, a greeting and a short reminder about patience.
+- A Little Perspective: short messages in eight categories, with favourites and history.
+- Home, Work, Personal and Everything views.
+- Quick capture, backups you can save and restore, offline use, and it installs like an app.

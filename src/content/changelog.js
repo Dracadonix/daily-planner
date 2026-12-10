@@ -1,0 +1,57 @@
+// Patch notes shown in the app under "What's new". Newest first.
+// Keep CHANGELOG.md in the repo in step with this.
+export const APP_VERSION_LABEL = '1.1';
+
+export const RELEASES = [
+  {
+    version: '1.1',
+    date: '2026-12-10',
+    title: 'Tools, care and a calmer evening',
+    sections: [
+      { heading: 'Plan your days', items: [
+        'Tasks: Today, Waiting on someone and Later, with due dates, follow-ups, priority and repeating tasks.',
+        'Calendar with plans, trips, holidays and birthdays, day by day.',
+        'Import your calendar from Google, Apple or Outlook (.ics file), and export yours back. Importing the same file twice makes no copies.',
+        'After you add an event, you can add it to your phone\'s calendar too.',
+        'People (birthdays, gift ideas, "talked today") and Bills (monthly, yearly renewals, one-off).',
+        'Open anything to edit it, and inbox notes can become tasks.',
+      ] },
+      { heading: 'Gentle heads-ups', items: [
+        'A bell that notices overdue tasks, follow-ups, double bookings, birthdays, bills, things you have waited on for a while and unusual days tomorrow.',
+        'Snooze, dismiss or mark handled. The app only suggests; it never changes anything for you.',
+        '"Next up" on Today, and optional weather for where you are.',
+      ] },
+      { heading: 'Take care of yourself', items: [
+        'Care screen: one-tap mood check, Wins Jar (shake it!), one good thing a day, a daily journal prompt and a focus timer.',
+        'Mindful moments and body nudges on Today, one at a time and never closer than 20 minutes. All adjustable in Settings.',
+        'On hard or busy days a few of your wins come back to you.',
+      ] },
+      { heading: 'End the day well', items: [
+        'End-of-day reset: set thoughts down, pick tomorrow\'s top three, close the day.',
+        'Evening mode: the day folds away and "Your evening" brings cozy, social and just-for-you ideas.',
+        'A Sunday look back at the week, and ahead at the next one.',
+      ] },
+      { heading: 'Handy tools', items: [
+        'Lists and notes you can share as text, a meal plan that builds your grocery list, kind habit tracking (no streaks), message templates, "Decide for me" and a planner for get-togethers.',
+      ] },
+      { heading: 'Little things', items: [
+        'Home, Work and Personal each have their own colour tint.',
+        'Every quote was checked word for word against its source; a few were corrected and more were added.',
+        'Phones get a bottom bar with Today, Tasks, Calendar, Inbox and More.',
+      ] },
+    ],
+  },
+  {
+    version: '1.0',
+    date: '2026-12-10',
+    title: 'First version',
+    sections: [
+      { heading: 'The basics', items: [
+        'Today screen with a pinned note, a greeting and a short reminder about patience.',
+        'A Little Perspective: short messages in eight categories, with favourites and history.',
+        'Home, Work, Personal and Everything views.',
+        'Quick capture, backups you can save and restore, works offline and installs like an app.',
+      ] },
+    ],
+  },
+];

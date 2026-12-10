@@ -1,0 +1,49 @@
+/* Design tokens: the one design system every screen uses. */
+:root {
+  --bg: #f6f1e9;
+  --surface: #fffdf9;
+  --surface-2: #f0e9dd;
+  --text: #2f2a24;
+  --muted: #6b6258;
+  --border: #e3d9ca;
+  --primary: #5f7f61;       /* sage, darkened for readable text and buttons */
+  --primary-soft: #e3ebe1;
+  --accent: #b5684a;        /* terracotta */
+  --accent-soft: #f6e4da;
+  --danger: #a94a3c;
+  --focus: #3f6b8f;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --shadow: 0 1px 2px rgb(60 45 30 / 6%), 0 4px 14px rgb(60 45 30 / 5%);
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.15rem; --text-xl: 1.5rem;
+
+  --sidebar-w: 232px;
+  --bottombar-h: 64px;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #1c1a17;
+  --surface: #26231f;
+  --surface-2: #302c26;
+  --text: #eee7dc;
+  --muted: #b3a998;
+  --border: #3b362f;
+  --primary: #9dbb9e;
+  --primary-soft: #2e3a2e;
+  --accent: #e0997a;
+  --accent-soft: #3d2c24;
+  --danger: #e38a7c;
+  --focus: #8fb6d9;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

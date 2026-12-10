@@ -1,0 +1,100 @@
+@import './tokens.css';
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { line-height: 1.25; margin: 0 0 var(--space-2); }
+h1 { font-size: var(--text-xl); }
+h2 { font-size: var(--text-lg); }
+h3 { font-size: var(--text-md); }
+p { margin: 0 0 var(--space-2); }
+a { color: var(--primary); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: var(--shadow);
+}
+.muted { color: var(--muted); }
+.small { font-size: var(--text-sm); }
+.stack > * + * { margin-top: var(--space-4); }
+.row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+button, .btn {
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  min-height: 40px;
+  cursor: pointer;
+}
+button:hover { background: var(--surface-2); }
+button.primary { background: var(--primary); border-color: var(--primary); color: var(--surface); }
+button.primary:hover { filter: brightness(0.95); }
+button.danger { color: var(--danger); }
+button.icon { padding: 8px; min-width: 40px; display: inline-grid; place-items: center; }
+button:disabled { opacity: 0.5; cursor: default; }
+
+input[type='text'], input[type='time'], input[type='date'], input[type='number'], input:not([type]), select, textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  min-height: 42px;
+  width: 100%;
+}
+label { font-size: var(--text-sm); font-weight: 600; display: block; margin-bottom: var(--space-1); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--text-sm);
+  border-radius: 999px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  min-height: 34px;
+}
+.chip[aria-pressed='true'] { background: var(--primary-soft); border-color: var(--primary); }
+.area-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+
+/* Section names: one emphasized style everywhere (Today, A little perspective, Heads-ups, Settings...). */
+.card > h2, .section-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 var(--space-3);
+  display: flex; align-items: center; gap: var(--space-2);
+}
+.card > h2::before, .section-title::before {
+  content: ''; width: 4px; height: 1.05em; border-radius: 2px;
+  background: var(--area, var(--primary)); flex: none;
+}
+/* Sub-section names inside a card (Schedule, Tasks, Needs attention...). */
+.sub {
+  font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em;
+  font-weight: 700; color: var(--primary);
+  margin: var(--space-4) 0 var(--space-1);
+}
+/* Page titles (Inbox, Settings, A little perspective...) match the greeting. */
+main h1 { font-family: var(--font-serif); font-weight: 500; font-size: 1.75rem; }
