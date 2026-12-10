@@ -19,7 +19,8 @@
       <h1 style="font-size:1.3rem;margin:0 0 .5rem">Sorry, Daily Planner couldn't start</h1>
       <p style="margin:0 0 .75rem">This usually means the browser is out of date. Updating your phone or browser, or trying another browser (Chrome, Safari, Firefox), normally fixes it. Your saved things are safe on this device.</p>
       <p style="margin:0 0 1rem"><button type="button" onclick="location.reload()" style="font:inherit;padding:.5rem 1rem;border-radius:999px;border:1px solid #c9b9a3;background:#fff">Try again</button></p>
-      <details><summary style="cursor:pointer">Details to send to whoever gave you this app</summary><pre id="boot-fail-detail" style="white-space:pre-wrap;font-size:.8rem"></pre></details>
+      <p style="margin:0 0 .25rem;font-size:.85rem">Details to send to whoever gave you this app (a screenshot is fine):</p>
+      <pre id="boot-fail-detail" style="white-space:pre-wrap;word-break:break-word;font-size:.75rem;background:#f3ece1;padding:.5rem;border-radius:8px;margin:0"></pre>
     </div>
     <script>
       (function () {
@@ -28,11 +29,23 @@
           if (window.__dpStarted || shown) return;
           shown = true;
           var box = document.getElementById('boot-fail');
-          document.getElementById('boot-fail-detail').textContent = String(msg || 'The app did not start.') + '\n' + navigator.userAgent;
+          var ls = 'ok';
+          try { localStorage.getItem('dp:prefs'); } catch (err) { ls = 'blocked (' + err.name + ')'; }
+          document.getElementById('boot-fail-detail').textContent = [
+            String(msg || 'The app did not start.'),
+            'Code loaded: ' + (window.__dpLoaded ? 'yes' : 'no'),
+            'Saved settings: ' + ls + ', IndexedDB: ' + (window.indexedDB ? 'yes' : 'no'),
+            'Page: ' + location.href,
+            navigator.userAgent,
+          ].join('\n');
           box.hidden = false;
         }
         window.__dpFail = fail;
-        window.addEventListener('error', function (e) { fail(e.message || (e.target && e.target.src ? 'Could not load ' + e.target.src : '')); }, true);
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          if (t && t !== window && t.tagName !== 'SCRIPT') return; // a missing picture or icon is not a reason to stop
+          fail(t && t.tagName === 'SCRIPT' ? 'Could not load ' + t.src : (e.message || 'Error') + (e.filename ? ' at ' + e.filename.split('/').pop() + ':' + e.lineno + ':' + e.colno : '') + (e.error && e.error.stack ? '\n' + e.error.stack : ''));
+        }, true);
         window.addEventListener('unhandledrejection', function (e) { fail(e.reason && (e.reason.stack || e.reason.message) || e.reason); });
         setTimeout(function () { fail('The app did not start within 10 seconds.'); }, 10000);
       })();

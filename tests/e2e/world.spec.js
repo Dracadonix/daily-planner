@@ -50,6 +50,17 @@ test('if the app cannot start, a friendly message shows instead of a blank page'
   await page.goto('./');
   await expect(page.getByRole('heading', { name: "Sorry, Daily Planner couldn't start" })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
+  await expect(page.locator('#boot-fail-detail')).toContainText('Code loaded: no');
+});
+
+test('a missing picture does not trigger the "couldn\'t start" message', async ({ page }) => {
+  await page.route(/apple-touch-icon\.png$/, (route) => route.abort());
+  await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+    const img = document.createElement('img'); img.src = './nope.png'; img.alt = ''; document.body.append(img);
+  }));
+  await page.goto('./');
+  await page.getByLabel('What should we call you?').waitFor();
+  await expect(page.locator('#boot-fail')).toBeHidden();
 });
 
 test('the friendly message stays hidden when the app starts normally', async ({ page }) => {

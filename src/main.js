@@ -2,6 +2,7 @@ import { mount } from 'svelte';
 import './styles/app.css';
 import App from './app/App.svelte';
 
+window.__dpLoaded = true;
 let app;
 try {
   app = mount(App, { target: document.getElementById('app') });
