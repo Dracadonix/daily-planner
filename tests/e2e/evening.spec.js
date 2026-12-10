@@ -54,8 +54,7 @@ test('evening mode arrives at the evening time and ideas can be swapped', async 
   await expect(eve.locator('.idea').first()).not.toHaveText(first);
   // A later evening time in Settings puts the day back.
   await nav(page, 'Settings');
-  await page.getByLabel('Evening starts at').fill('20:00');
-  await page.getByLabel('Evening starts at').blur();
+  await page.getByLabel('Evening starts at').selectOption('20:00');
   await nav(page, 'Today');
   await expect(eve).toBeHidden();
 });

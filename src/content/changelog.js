@@ -1,8 +1,23 @@
 // Patch notes shown in the app under "What's new". Newest first.
 // Keep CHANGELOG.md in the repo in step with this.
-export const APP_VERSION_LABEL = '1.2.1';
+export const APP_VERSION_LABEL = '1.2.2';
 
 export const RELEASES = [
+  {
+    version: '1.2.2',
+    date: '2026-12-10',
+    title: 'Your morning, your evening',
+    sections: [
+      { heading: 'New', items: [
+        'Choose when your morning starts, as well as your evening (first run and Settings). The greeting follows your times, and evening mode now lasts until your next morning instead of stopping at midnight.',
+      ] },
+      { heading: 'Fixes', items: [
+        'The morning and evening times are now simple lists that look right on iPad and iPhone. Before, the evening box stuck out past the edge of the card.',
+        'Date and time boxes elsewhere line up with the other fields on iPhone and iPad.',
+        'Fixed the site showing a blank page to new visitors after the move to a fresh repository.',
+      ] },
+    ],
+  },
   {
     version: '1.2.1',
     date: '2026-12-10',

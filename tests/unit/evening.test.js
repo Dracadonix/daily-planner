@@ -62,3 +62,27 @@ describe('week in review', () => {
     expect(JSON.stringify(data)).toBe(before);
   });
 });
+
+import { dayOf, partOfDay } from '../../src/features/evening/evening.js';
+describe('morning start', () => {
+  const at = (s) => new Date(s);
+  it('evening lasts until the next morning, not just until midnight', () => {
+    expect(isEvening(at('2026-12-11T01:00:00'), '17:00', null, '06:00')).toBe(true);
+    expect(isEvening(at('2026-12-11T05:59:00'), '17:00', null, '06:00')).toBe(true);
+    expect(isEvening(at('2026-12-11T06:00:00'), '17:00', null, '06:00')).toBe(false);
+    expect(isEvening(at('2026-12-11T07:00:00'), '17:00', null, '08:00')).toBe(true);
+  });
+  it('closing the day still counts after midnight, until morning', () => {
+    expect(dayOf(at('2026-12-11T01:00:00'), '06:00')).toBe('2026-12-10');
+    expect(isEvening(at('2026-12-11T01:00:00'), '23:00', '2026-12-10', '06:00')).toBe(true);
+    expect(isEvening(at('2026-12-11T09:00:00'), '23:00', '2026-12-10', '06:00')).toBe(false);
+  });
+  it('the greeting follows the person\'s own times', () => {
+    expect(partOfDay(at('2026-12-10T07:00:00'), '06:00', '17:00')).toBe('morning');
+    expect(partOfDay(at('2026-12-10T13:00:00'), '06:00', '17:00')).toBe('afternoon');
+    expect(partOfDay(at('2026-12-10T18:00:00'), '06:00', '20:00')).toBe('afternoon');
+    expect(partOfDay(at('2026-12-10T20:00:00'), '06:00', '20:00')).toBe('evening');
+    expect(partOfDay(at('2026-12-10T02:00:00'), '06:00', '17:00')).toBe('evening');
+    expect(partOfDay(at('2026-12-10T09:30:00'), '09:00', '17:00')).toBe('morning');
+  });
+});

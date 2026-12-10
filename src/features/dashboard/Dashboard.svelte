@@ -23,7 +23,7 @@
     const id = setInterval(() => (now = new Date()), 60000);
     return () => clearInterval(id);
   });
-  const evening = $derived(isEvening(now, prefs.eveningStart, prefs.dayClose?.closedOn));
+  const evening = $derived(isEvening(now, prefs.eveningStart, prefs.dayClose?.closedOn, prefs.morningStart));
   const review = $derived(reviewDue(now, prefs.weeklyReviewedOn));
   function skipReview() {
     prefs.weeklyReviewedOn = localDate();

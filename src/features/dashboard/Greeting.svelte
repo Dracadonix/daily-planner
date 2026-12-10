@@ -2,10 +2,10 @@
   import { prefs, persist } from '../../data/prefs.svelte.js';
   import { pickGreetingQuote } from '../../content/greetings.js';
   import { SEASONS, seasonOf } from '../../data/season.js';
+  import { partOfDay } from '../evening/evening.js';
 
   const now = new Date();
-  const hour = now.getHours();
-  const part = hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening';
+  const part = partOfDay(now, prefs.morningStart, prefs.eveningStart);
   const date = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   const season = SEASONS[seasonOf(now, prefs.hemisphere)];
 

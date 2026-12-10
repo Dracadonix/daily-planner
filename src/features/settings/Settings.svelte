@@ -5,6 +5,7 @@
   import WeatherSettings from './WeatherSettings.svelte';
   import SelfCareSettings from './SelfCareSettings.svelte';
   import SpecialSettings from './SpecialSettings.svelte';
+  import TimeSelect from '../../components/TimeSelect.svelte';
   import { onMount } from 'svelte';
 
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -20,10 +21,17 @@
       <label for="name">Your name</label>
       <input id="name" bind:value={prefs.name} oninput={persist} />
     </div>
-    <div>
-      <label for="evening">Evening starts at</label>
-      <input id="evening" type="time" bind:value={prefs.eveningStart} onchange={persist} />
+    <div class="times">
+      <div>
+        <label for="morning">Morning starts at</label>
+        <TimeSelect id="morning" bind:value={prefs.morningStart} onchange={persist} from={3} to={13} />
+      </div>
+      <div>
+        <label for="evening">Evening starts at</label>
+        <TimeSelect id="evening" bind:value={prefs.eveningStart} onchange={persist} from={12} to={24} />
+      </div>
     </div>
+    <p class="small muted">Evening mode lasts from your evening until your next morning.</p>
   </section>
 
   <section class="card stack" aria-labelledby="look-h">
@@ -91,6 +99,7 @@
 </div>
 
 <style>
+  .times { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3); }
   .colors { display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .color { display: flex; align-items: center; gap: var(--space-2); font-weight: 500; }
   .color input { width: 40px; height: 32px; border: none; background: none; padding: 0; }

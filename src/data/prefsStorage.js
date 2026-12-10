@@ -11,6 +11,7 @@ export const DEFAULT_PREFS = {
   // 0 = Sunday ... 6 = Saturday
   weekdaySchedule: { 0: 'personal', 1: 'work', 2: 'work', 3: 'work', 4: 'work', 5: 'work', 6: 'personal' },
   viewOverride: null, // { date: 'YYYY-MM-DD', view }
+  morningStart: '06:00',
   eveningStart: '17:00',
   // End-of-Day: { closedOn: 'YYYY-MM-DD', priorities: { for: 'YYYY-MM-DD', ids: [taskId] } }
   dayClose: null,

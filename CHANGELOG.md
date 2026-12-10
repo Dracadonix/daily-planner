@@ -2,6 +2,16 @@
 
 The same notes appear in the app under **What's new**.
 
+## 1.2.2 · December 2026 · Your morning, your evening
+
+### New
+- Choose **when your morning starts**, as well as your evening (first run and Settings). The greeting follows your times, and evening mode now lasts until your next morning instead of stopping at midnight.
+
+### Fixes
+- The morning and evening times are now simple lists that look right on iPad and iPhone. Before, the evening box stuck out past the edge of the card.
+- Date and time boxes elsewhere line up with the other fields on iPhone and iPad.
+- Fixed the site showing a blank page to new visitors after the move to a fresh repository.
+
 ## 1.2.1 · December 2026 · Works on more phones
 
 ### Fixes

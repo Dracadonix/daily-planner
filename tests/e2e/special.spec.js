@@ -120,3 +120,18 @@ test('accessibility basics on the main screens: every control has a name, images
     expect(problems, path).toEqual([]);
   }
 });
+
+test('first run asks when mornings and evenings start, as simple lists', async ({ page }) => {
+  await page.clock.install({ time: at(YEAR, 3, 10, 7, 30) });
+  await page.goto('./');
+  await page.getByLabel('What should we call you?').fill('Sam');
+  await page.getByLabel('When does your morning start?').selectOption('08:00');
+  await page.getByLabel('When does your evening start?').selectOption('18:30');
+  await page.getByRole('button', { name: "Let's begin" }).click();
+  await page.getByRole('button', { name: 'Skip tour' }).click();
+  // 7:30 is before this person's morning, so it's still evening.
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Good evening, Sam');
+  await page.goto('./#/settings');
+  await expect(page.getByLabel('Morning starts at')).toHaveValue('08:00');
+  await expect(page.getByLabel('Evening starts at')).toHaveValue('18:30');
+});
