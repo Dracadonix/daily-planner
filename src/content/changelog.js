@@ -1,8 +1,24 @@
 // Patch notes shown in the app under "What's new". Newest first.
 // Keep CHANGELOG.md in the repo in step with this.
-export const APP_VERSION_LABEL = '1.3';
+export const APP_VERSION_LABEL = '1.4';
 
 export const RELEASES = [
+  {
+    version: '1.4',
+    date: '2026-12-10',
+    title: 'Your year, and little hellos',
+    sections: [
+      { heading: 'Your year', items: [
+        'Year in review: a cozy look back at your wins, how the months felt, things done, plans and trips, little habits and the words you saved. Open it any time from "Your year", and a gentle card offers it on Today from mid-December to early January.',
+      ] },
+      { heading: 'Little hellos', items: [
+        'Special-day greetings on fun days like New Year\'s, Halloween and the solstice.',
+        'A different "you showed up today" line each day. No streaks, no score.',
+        'Tap the quote under the greeting for another one.',
+        'New theme option: "Dark in the evening" turns dark when your evening starts and light again in the morning.',
+      ] },
+    ],
+  },
   {
     version: '1.3',
     date: '2026-12-10',

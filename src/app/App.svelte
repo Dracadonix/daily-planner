@@ -5,11 +5,13 @@
   import Shell from './Shell.svelte';
 
   $effect(() => {
-    applyTheme(prefs.theme, paletteFor(prefs));
+    const apply = () => applyTheme(prefs.theme, paletteFor(prefs), { eveningStart: prefs.eveningStart, morningStart: prefs.morningStart });
+    apply();
     const mq = matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => applyTheme(prefs.theme, paletteFor(prefs));
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    mq.addEventListener('change', apply);
+    // "Dark in the evening" switches on its own when the evening starts and the morning comes.
+    const timer = setInterval(apply, 60000);
+    return () => { mq.removeEventListener('change', apply); clearInterval(timer); };
   });
 </script>
 

@@ -6,13 +6,14 @@ const KEY = 'dp:prefs';
 export const DEFAULT_PREFS = {
   name: '',
   setupDone: false,
-  theme: 'system', // 'system' | 'light' | 'dark'
+  theme: 'system', // 'system' | 'light' | 'dark' | 'evening' (dark from evening to morning)
   areaColors: { home: '#c77b5a', work: '#6f86a6', personal: '#7d9a7e', shared: '#b49a6a' },
   // 0 = Sunday ... 6 = Saturday
   weekdaySchedule: { 0: 'personal', 1: 'work', 2: 'work', 3: 'work', 4: 'work', 5: 'work', 6: 'personal' },
   viewOverride: null, // { date: 'YYYY-MM-DD', view }
   palette: null,
   limeDay: null,
+  yearCardHidden: null,
   morningStart: '06:00',
   eveningStart: '17:00',
   // End-of-Day: { closedOn: 'YYYY-MM-DD', priorities: { for: 'YYYY-MM-DD', ids: [taskId] } }

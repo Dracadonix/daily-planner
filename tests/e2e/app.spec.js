@@ -137,7 +137,7 @@ test('backup export, rejected file, replace restore and undo', async ({ page }, 
 test('dark mode can be chosen and is remembered', async ({ page }) => {
   await setup(page);
   await page.goto('./#/settings');
-  await page.getByRole('button', { name: 'Dark' }).click();
+  await page.getByRole('button', { name: 'Dark', exact: true }).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });

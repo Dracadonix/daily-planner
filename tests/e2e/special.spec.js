@@ -159,3 +159,35 @@ test('a little surprise for someone called lime', async ({ page }) => {
   await page.getByText("oh hey, it's you").waitFor();
   await expect(page.locator('.shower')).toHaveCount(0); // once a day is plenty
 });
+
+test('year in review: a card on Today in late December opens a cozy recap', async ({ page }) => {
+  await setup(page, 'Sam', { time: at(YEAR, 12, 20, 10) });
+  await page.getByLabel('Quick capture').waitFor();
+  await page.goto('./#/care');
+  await page.goto('./#/');
+  const card = page.getByRole('region', { name: 'Your year' });
+  await expect(card).toContainText(`Your ${YEAR}, looking back`);
+  await card.getByRole('link', { name: 'Take a look' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: `Your ${YEAR}` })).toBeVisible();
+  await page.goto('./#/');
+  await card.getByRole('button', { name: 'Not now' }).click();
+  await expect(card).toHaveCount(0);
+});
+
+test('greeting extras: special days, "showed up", and tap the quote for another', async ({ page }) => {
+  await setup(page, 'Sam', { time: at(YEAR, 10, 31, 9) });
+  await expect(page.getByText('Happy Halloween!')).toBeVisible();
+  const quote = page.getByRole('button', { name: /Show another quote/ });
+  const before = await quote.locator('blockquote p').textContent();
+  await quote.click();
+  await expect(quote.locator('blockquote p')).not.toHaveText(before);
+});
+
+test('"Dark in the evening" switches to dark after the evening starts', async ({ page }) => {
+  await setup(page, 'Sam', { time: at(YEAR, 3, 10, 19, 0) });
+  await page.goto('./#/settings');
+  await page.getByRole('group', { name: 'Theme' }).getByRole('button', { name: 'Light' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('group', { name: 'Theme' }).getByRole('button', { name: 'Dark in the evening' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});

@@ -27,6 +27,7 @@
   import DecidePage from '../features/tools/DecidePage.svelte';
   import PlansPage from '../features/tools/PlansPage.svelte';
   import WhatsNew from '../features/more/WhatsNew.svelte';
+  import YearPage from '../features/year/YearPage.svelte';
   import Tour from '../features/welcome/Tour.svelte';
   import LimeShower from '../features/welcome/LimeShower.svelte';
   import { isLime } from '../data/palettes.js';
@@ -39,7 +40,7 @@
   const pages = {
     '/': Dashboard, '/tasks': TasksPage, '/calendar': CalendarPage, '/people': PeoplePage, '/bills': BillsPage, '/care': CarePage,
     '/perspective': PerspectivePage, '/inbox': Inbox, '/settings': Settings, '/alerts': AlertsPage, '/record': RecordView, '/more': MorePage, '/reset': ResetPage, '/week': WeekPage,
-    '/tools': ToolsPage, '/lists': ListsPage, '/meals': MealsPage, '/habits': HabitsPage, '/templates': TemplatesPage, '/decide': DecidePage, '/plans': PlansPage, '/whats-new': WhatsNew, '/capture': Dashboard,
+    '/tools': ToolsPage, '/lists': ListsPage, '/meals': MealsPage, '/habits': HabitsPage, '/templates': TemplatesPage, '/decide': DecidePage, '/plans': PlansPage, '/whats-new': WhatsNew, '/capture': Dashboard, '/year': YearPage,
   };
   const barItems = [...NAV.filter((n) => n.bar), MORE];
   // On phones, pages not in the bar count as "More", so the bar still shows where you are.
@@ -64,7 +65,7 @@
       </a>
     {/each}
     <div class="navsep" aria-hidden="true"></div>
-    {#each [{ path: '/reset', label: 'End of day', icon: 'check' }, { path: '/week', label: 'Your week', icon: 'calendar' }] as item}
+    {#each [{ path: '/reset', label: 'End of day', icon: 'check' }, { path: '/week', label: 'Your week', icon: 'calendar' }, { path: '/year', label: 'Your year', icon: 'spark' }] as item}
       <a href={'#' + item.path} class="navlink" aria-current={route.path === item.path ? 'page' : undefined}>
         <Icon name={item.icon} /> {item.label}
       </a>

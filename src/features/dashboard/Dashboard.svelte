@@ -13,6 +13,7 @@
   import Birthday from '../welcome/Birthday.svelte';
   import Countdowns from '../welcome/Countdowns.svelte';
   import WindDown from '../welcome/WindDown.svelte';
+  import YearCard from '../year/YearCard.svelte';
   import { prefs, persist } from '../../data/prefs.svelte.js';
   import { localDate } from '../../data/ids.js';
   import { isEvening, reviewDue } from '../evening/evening.js';
@@ -47,6 +48,7 @@
       </div>
     </section>
   {/if}
+  <YearCard />
   <Countdowns />
   <WinsOnToday />
   {#if evening}

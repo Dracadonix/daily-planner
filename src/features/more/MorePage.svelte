@@ -6,6 +6,7 @@
     ...NAV.filter((n) => !n.bar),
     { path: '/reset', label: 'End of day', icon: 'check' },
     { path: '/week', label: 'Your week', icon: 'calendar' },
+    { path: '/year', label: 'Your year', icon: 'spark' },
     { path: '/alerts', label: 'Heads-ups', icon: 'bell' },
     { path: '/whats-new', label: "What's new", icon: 'spark' },
   ];
@@ -19,7 +20,8 @@
     '/alerts': 'Everything the app has noticed',
     '/reset': 'Close the day and pick tomorrow\'s top three',
     '/week': 'A look back and a look ahead',
-    '/whats-new': 'Patch notes for version 1.1',
+    '/year': 'A cozy recap of your year',
+    '/whats-new': 'Patch notes for each version',
   };
 </script>
 

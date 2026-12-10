@@ -39,7 +39,7 @@
   <section class="card stack" aria-labelledby="look-h">
     <h2 id="look-h">Appearance</h2>
     <div class="row" role="group" aria-label="Theme">
-      {#each [['system', 'Match device'], ['light', 'Light'], ['dark', 'Dark']] as [id, label]}
+      {#each [['system', 'Match device'], ['light', 'Light'], ['dark', 'Dark'], ['evening', 'Dark in the evening']] as [id, label]}
         <button class="chip" aria-pressed={prefs.theme === id} onclick={() => { prefs.theme = id; persist(); }}>{label}</button>
       {/each}
     </div>

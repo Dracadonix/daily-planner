@@ -2,6 +2,17 @@
 
 The same notes appear in the app under **What's new**.
 
+## 1.4 · December 2026 · Your year, and little hellos
+
+### Your year
+- **Year in review.** A cozy look back at your wins, how the months felt, things done, plans and trips, little habits and the words you saved. Open it any time from *Your year*. A gentle card also offers it on Today from mid-December to early January.
+
+### Little hellos
+- Special-day greetings on fun days like New Year's, Halloween and the solstice.
+- A different "you showed up today" line each day. No streaks, no score.
+- Tap the quote under the greeting for another one.
+- New theme option: **Dark in the evening** turns dark when your evening starts and light again in the morning.
+
 ## 1.3 · December 2026 · Holidays around the world, and colours to choose
 
 ### Holidays around the world

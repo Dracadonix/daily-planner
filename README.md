@@ -12,7 +12,7 @@
 
 ## What it does
 
-- **Today at a glance.** A pinned note, a greeting with a short reminder about patience, a calm message to start the day, what's next, and today's schedule.
+- **Today at a glance.** A pinned note, a greeting (with special-day hellos, a daily "you showed up" line, and a quote about patience you can tap for another), a calm message to start the day, what's next, and today's schedule.
 - **Gentle heads-ups.** Overdue tasks, follow-ups, double bookings, birthdays, bills and unusual days tomorrow, sorted into *Needs attention*, *Coming up*, *Waiting on* and *Looking ahead*. Each can be snoozed, dismissed or marked handled. The app only suggests: it never changes your plans for you.
 - **Tasks (Circle back).** Today, Waiting on someone, and Later. Due dates, follow-ups, priority, and repeating tasks (daily, weekly, monthly) that move to their next date when you tick them off. Nothing is ever deleted for you.
 - **Calendar, People and Bills.** Plans, trips and holidays day by day, with .ics import and export (Google, Apple, Outlook) and an optional "add to my phone's calendar" after saving; birthdays, gift ideas and "talked today"; bills and yearly renewals with a "mark paid" button. No bank connections.
@@ -21,11 +21,12 @@
 - **End of day and evening.** A short reset (set thoughts down, look over what's left, pick tomorrow's top three, close the day). After your evening time the day folds under "✓ Done for today" and *Your evening* appears with cozy, social and just-for-you ideas. Tomorrow's top three show first in the morning.
 - **Tools.** Lists and notes (share any as text), a weekly meal plan that builds a grocery list, kindly tracked habits (no streaks), fill-in-the-blank message templates (copy or open in Mail; the app never sends), a "Decide for me" picker, and a get-together planner you can share.
 - **Weekly review.** On Sundays, a look back (done, wins, moods) and ahead (plans, birthdays, bills), with two optional questions.
+- **Year in review.** A cozy recap of your wins, moods by month, things done, trips, habits and favourite messages. It's always under *Your year*, and offered on Today from mid-December to early January.
 - **A little perspective.** 166 short messages in eight categories, from encouragement and humor to philosophy and Japanese and Chinese proverbs. Favorite the ones you like.
 - **Home, Work and Personal.** Switch views to see just one part of life. Each has its own color.
 - **Weather where you are** (optional). Today's forecast and an umbrella nudge, for your location or a city you choose.
 - **Special days.** Public holidays for 24 countries (worked out offline, with your country guessed from your time zone), countdowns to events you care about, and a little celebration on your birthday.
-- **Calm touches.** Five colour themes (Sage, Sea, Lavender, Rose, Clay) in light or dark, a seasonal accent colour, an optional bedtime wind-down card, and a short welcome tour.
+- **Calm touches.** Five colour themes (Sage, Sea, Lavender, Rose, Clay) in light, dark or "dark in the evening", a seasonal accent colour, an optional bedtime wind-down card, and a short welcome tour.
 - **Quick capture.** Jot something down in one tap and sort it later. On phones that support it, press and hold the app icon for Quick capture, Tasks, Calendar and Care.
 - **Backups.** Save everything to a single file and restore it any time.
 - **Works offline** and installs like an app.
@@ -57,6 +58,7 @@ See [CHANGELOG.md](CHANGELOG.md) for patch notes (also in the app under *What's 
 | ✅ | **Special days and calm touches:** public holidays, birthday mode, countdowns, seasonal accent, bedtime wind-down, welcome tour, home-screen shortcuts, accessibility pass | Live (v1.2) |
 | ✅ | **Works everywhere:** older phones, iPad fixes, morning start time, a friendly message instead of a blank page | Live (v1.2.2) |
 | ✅ | **Around the world:** holidays for 24 countries, calm colour themes | Live (v1.3) |
+| ✅ | **Your year:** year in review, special-day greetings, daily "you showed up", dark in the evening | Live (v1.4) |
 | ⏳ | **Real-device testing** on more phones | In progress |
 
 ---
@@ -163,6 +165,7 @@ tests/e2e       Playwright
 
 - `content/perspective.js` has 166 messages, each with a short note. Philosophy quotes use public-domain translations with chapter and verse, and each comes with a "Think about today" question. Proverbs show the original characters and a reading.
 - `content/greetings.js` holds sourced quotes about patience with difficult people.
+- `content/days.js` holds the special-day greetings and the daily "you showed up" lines.
 - `data/holidays.js` works out public holidays for 24 countries from rules such as "fourth Thursday of November" and the date of Easter, so no internet is needed. Add a country by adding its rules there, plus its time zones to `ZONES` and a line to `COUNTRIES` (with a `note` if some holidays can't be worked out ahead of time). Dates that are set each year, such as Eid or Chinese New Year, are left out rather than guessed.
 - `data/palettes.js` holds the colour themes. A unit test checks each one for readable contrast.
 - Commonly misattributed quotes are left out on purpose. If you add a quote, cite its exact source.
