@@ -152,12 +152,21 @@ test('colour themes: picking one changes the main colour and is remembered', asy
 test('a little surprise for someone called lime', async ({ page }) => {
   await setup(page, 'lime');
   await expect(page.getByText("oh hey, it's you")).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'huh nice name' })).toBeVisible();
   await expect(page.locator('.shower .lime').first()).toBeAttached();
   const primary = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--primary').trim());
   expect(primary).toBe('#4a7420');
   await page.reload();
   await page.getByText("oh hey, it's you").waitFor();
   await expect(page.locator('.shower')).toHaveCount(0); // once a day is plenty
+  await expect(page.getByText('huh nice name')).toHaveCount(0); // the popup only comes once
+});
+
+test('changing your name to lime later in Settings also gets the popup', async ({ page }) => {
+  await setup(page);
+  await page.goto('./#/settings');
+  await page.getByLabel('Your name').fill('Lime');
+  await expect(page.getByText('huh nice name')).toBeVisible();
 });
 
 test('year in review: a card on Today in late December opens a cozy recap', async ({ page }) => {

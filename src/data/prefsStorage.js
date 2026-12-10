@@ -13,6 +13,7 @@ export const DEFAULT_PREFS = {
   viewOverride: null, // { date: 'YYYY-MM-DD', view }
   palette: null,
   limeDay: null,
+  limeHello: false,
   yearCardHidden: null,
   morningStart: '06:00',
   eveningStart: '17:00',

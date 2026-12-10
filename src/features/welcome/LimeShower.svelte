@@ -5,7 +5,15 @@
   import { localDate } from '../../data/ids.js';
 
   let limes = $state([]);
+  let hello = $state(false);
   onMount(() => {
+    // The first time the name is entered (at setup or later in Settings): a little popup.
+    if (!prefs.limeHello) {
+      prefs.limeHello = true;
+      persist();
+      hello = true;
+      setTimeout(() => (hello = false), 3500);
+    }
     const today = localDate();
     if (prefs.limeDay === today) return;
     prefs.limeDay = today;
@@ -18,6 +26,8 @@
   });
 </script>
 
+{#if hello}<p class="hello" role="status">huh nice name</p>{/if}
+
 {#if limes.length}
   <div class="shower" aria-hidden="true">
     {#each limes as l (l.id)}
@@ -27,6 +37,16 @@
 {/if}
 
 <style>
+  .hello {
+    position: fixed; left: 50%; bottom: calc(var(--bottombar-h) + 24px); transform: translateX(-50%); z-index: 60;
+    margin: 0; padding: 10px 18px; border-radius: 999px; background: #4a7420; color: #fff; box-shadow: var(--shadow);
+    animation: pop 3.5s ease forwards; pointer-events: none;
+  }
+  @keyframes pop {
+    0% { opacity: 0; transform: translate(-50%, 8px); }
+    10%, 85% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; }
+  }
   .shower { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
   .lime {
     position: absolute; top: -40px; border-radius: 50%;

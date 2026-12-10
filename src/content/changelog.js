@@ -1,8 +1,16 @@
 // Patch notes shown in the app under "What's new". Newest first.
 // Keep CHANGELOG.md in the repo in step with this.
-export const APP_VERSION_LABEL = '1.4';
+export const APP_VERSION_LABEL = '1.4.1';
 
 export const RELEASES = [
+  {
+    version: '1.4.1',
+    date: '2026-12-10',
+    title: 'Minor bug fixes',
+    sections: [
+      { heading: 'Fixes', items: ['Minor bug fixes and small polish.'] },
+    ],
+  },
   {
     version: '1.4',
     date: '2026-12-10',
