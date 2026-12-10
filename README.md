@@ -17,6 +17,7 @@
 - **Tasks (Circle back).** Today, Waiting on someone, and Later. Due dates, follow-ups, priority, and repeating tasks (daily, weekly, monthly) that move to their next date when you tick them off. Nothing is ever deleted for you.
 - **Calendar, People and Bills.** Plans, trips and holidays day by day, with .ics import and export (Google, Apple, Outlook) and an optional "add to my phone's calendar" after saving; birthdays, gift ideas and "talked today"; bills and yearly renewals with a "mark paid" button. No bank connections.
 - **Care.** A one-tap mood check with a gentle weekly view, a Wins Jar you can shake, one good thing a day, a daily journal prompt, and a focus timer. Gentle reminders (mindful moments, water, a real meal, stretching, fresh air) show on Today, one at a time, while the app is open.
+- **Your morning, your evening.** Choose when your morning and evening start. The greeting follows your times, and evening mode lasts until your next morning.
 - **End of day and evening.** A short reset (set thoughts down, look over what's left, pick tomorrow's top three, close the day). After your evening time the day folds under "✓ Done for today" and *Your evening* appears with cozy, social and just-for-you ideas. Tomorrow's top three show first in the morning.
 - **Tools.** Lists and notes (share any as text), a weekly meal plan that builds a grocery list, kindly tracked habits (no streaks), fill-in-the-blank message templates (copy or open in Mail; the app never sends), a "Decide for me" picker, and a get-together planner you can share.
 - **Weekly review.** On Sundays, a look back (done, wins, moods) and ahead (plans, birthdays, bills), with two optional questions.
@@ -31,7 +32,9 @@
 
 1. Open **[dracadonix.github.io/daily-planner](https://dracadonix.github.io/daily-planner/)**.
 2. **iPhone:** tap Share, then **Add to Home Screen**. **Android:** tap the menu, then **Install app**.
-3. Type your name, and that's it.
+3. Type your name, pick when your morning and evening start, and that's it.
+
+It works on iPhone, iPad and Android, in any language or time zone, including older phones back to about iOS 14.
 
 ## Privacy
 
@@ -50,7 +53,8 @@ See [CHANGELOG.md](CHANGELOG.md) for patch notes (also in the app under *What's 
 | ✅ | **Gentle Awareness:** heads-ups, bell, Next up, weather | Live |
 | ✅ | **Tools and self-care:** tasks, calendar, people, bills, repeating tasks, Wins Jar, mood, journal prompts, focus timer, nudges, end of day, evening mode, weekly review, lists, meals, habits, templates, decide for me, plan with friends, calendar import/export | Live (v1.1) |
 | ✅ | **Special days and calm touches:** public holidays, birthday mode, countdowns, seasonal accent, bedtime wind-down, welcome tour, home-screen shortcuts, accessibility pass | Live (v1.2) |
-| ⏳ | **Real-device testing** on phones | In progress |
+| ✅ | **Works everywhere:** older phones, iPad fixes, morning start time, a friendly message instead of a blank page | Live (v1.2.2) |
+| ⏳ | **Real-device testing** on more phones | In progress |
 
 ---
 
@@ -76,7 +80,11 @@ Browser tests use Playwright's Chromium (`npx playwright install chromium`), or 
 <details>
 <summary><strong>Publish a new version</strong></summary>
 
-Go to **Actions → Deploy to GitHub Pages → Run workflow**. It runs the tests, builds the app and pushes the result to the `gh-pages` branch, which GitHub Pages serves. It only runs when started by hand.
+Go to **Actions → Deploy to GitHub Pages → Run workflow**. It runs the tests, builds the app and pushes the result to the `gh-pages` branch. It only runs when started by hand.
+
+**One-time setup:** in **Settings → Pages**, set the source to *Deploy from a branch*, branch **`gh-pages`**, folder **`/ (root)`**. If it points at `main`, GitHub serves the unbuilt source files and visitors get a blank page (or the "couldn't start" message).
+
+When you release, bump the version in `package.json` and `src/backup/backup.js`, and add the notes to both `CHANGELOG.md` and `src/content/changelog.js` (the in-app *What's new*).
 
 </details>
 
@@ -87,7 +95,8 @@ Built with **Svelte 5 + Vite**: each screen is one readable file, and it compile
 
 ```
 src/
-  app/          shell, router, area views, theme, first-run setup
+  app/          shell, router, area views, theme, first-run setup (index.html also has a
+                plain-JavaScript "couldn't start" message for when the app can't load)
   awareness/    heads-up rules (one file per kind), engine, alert memory
   backup/       export, validate, restore, safety snapshots, undo
   components/   shared UI
@@ -107,7 +116,7 @@ tests/e2e       Playwright
 <summary><strong>Storage and migrations</strong></summary>
 
 - **IndexedDB** holds records (`captures`, `tasks`, `events`, `people`, `bills`, `entries` for self-care, `templates`, `lists`, `habits`, `meals`, `plans`) plus `perspectiveLog`, `alertState`, `snapshots` and `meta`.
-- **localStorage** holds small preferences: name, theme, area colors, weekday default view, evening time, weather place and heads-up timing.
+- **localStorage** holds small preferences: name, theme, area colors, weekday default view, morning and evening times, birthday, bedtime, holiday country, seasonal accent and hemisphere, weather place and heads-up timing.
 - Every record has `id`, `area` (`home`, `work`, `personal`, `shared`), `createdAt`, `updatedAt`, `deletedAt` (soft delete) and `links`.
 - Switching area views only filters; it never moves or edits records. Shared items show in every view.
 - `SCHEMA_VERSION` lives in `src/data/db.js`. To change the data shape, bump it, add a numbered step to `MIGRATIONS`, and add a matching step to `BACKUP_MIGRATIONS` in `backup.js` so older backup files still restore.
@@ -127,7 +136,7 @@ tests/e2e       Playwright
 | Bill | due in the next 5 days | Coming up |
 | Waiting too long | a waiting-on task is 7+ days old | Waiting on |
 | Check in | longer than that person's check-in interval | Waiting on |
-| Unusual tomorrow | a trip, holiday, flagged event or a start before 8 AM | Looking ahead |
+| Unusual tomorrow | a trip, holiday, public holiday, flagged event or a start before 8 AM | Looking ahead |
 | Umbrella day | 50%+ chance of rain tomorrow (weather on) | Looking ahead |
 
 - Each alert has a stable key, so there are no duplicates.
@@ -149,8 +158,9 @@ tests/e2e       Playwright
 <details>
 <summary><strong>Content</strong></summary>
 
-- `content/perspective.js` has 160 messages, each with a short note. Philosophy quotes use public-domain translations with chapter and verse, and each comes with a "Think about today" question. Proverbs show the original characters and a reading.
+- `content/perspective.js` has 166 messages, each with a short note. Philosophy quotes use public-domain translations with chapter and verse, and each comes with a "Think about today" question. Proverbs show the original characters and a reading.
 - `content/greetings.js` holds sourced quotes about patience with difficult people.
+- `data/holidays.js` works out public holidays (US, UK, Canada, Australia) from rules such as "fourth Thursday of November" and the date of Easter, so no internet is needed. Add a country by adding its rules there.
 - Commonly misattributed quotes are left out on purpose. If you add a quote, cite its exact source.
 
 </details>
