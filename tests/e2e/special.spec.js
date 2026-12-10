@@ -112,7 +112,8 @@ test('accessibility basics on the main screens: every control has a name, images
         if (!labelled) out.push(`unlabelled ${el.outerHTML.slice(0, 80)}`);
       }
       for (const img of document.querySelectorAll('img')) if (!img.hasAttribute('alt')) out.push(`img without alt ${img.src}`);
-      if (document.querySelectorAll('h1').length !== 1) out.push(`h1 count ${document.querySelectorAll('h1').length}`);
+      const h1s = [...document.querySelectorAll('h1')].filter((h) => h.checkVisibility()).length;
+      if (h1s !== 1) out.push(`h1 count ${h1s}`);
       if (!document.documentElement.lang) out.push('no lang');
       return out;
     });

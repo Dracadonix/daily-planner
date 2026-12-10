@@ -6,6 +6,9 @@ import { VitePWA } from 'vite-plugin-pwa';
 // https://<user>.github.io/daily-planner/
 export default defineConfig({
   base: './',
+  // Older phones (for example iPhones on iOS 14 or 15, older Android browsers) can't read the
+  // newest JavaScript, which shows up as a blank white page. Build for them too.
+  build: { target: ['es2020', 'safari14', 'chrome87', 'firefox78', 'edge88'] },
   plugins: [
     svelte(),
     VitePWA({

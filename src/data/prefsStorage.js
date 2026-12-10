@@ -1,4 +1,5 @@
 // Small preferences, kept in localStorage. Records live in IndexedDB instead.
+import { clone } from './compat.js';
 
 const KEY = 'dp:prefs';
 
@@ -56,14 +57,14 @@ export const storage = globalThis.localStorage ?? {
 export function loadPrefs() {
   try {
     const saved = JSON.parse(storage.getItem(KEY) ?? '{}');
-    const out = { ...structuredClone(DEFAULT_PREFS), ...saved };
+    const out = { ...clone(DEFAULT_PREFS), ...saved };
     // People who set up before the welcome tour existed don't need it now.
     if (saved.setupDone && saved.tourDone === undefined) out.tourDone = true;
     // Settings groups added later get their new keys filled in.
     out.selfCare = { ...DEFAULT_PREFS.selfCare, ...saved.selfCare, kinds: { ...DEFAULT_PREFS.selfCare.kinds, ...saved.selfCare?.kinds } };
     return out;
   } catch {
-    return structuredClone(DEFAULT_PREFS);
+    return clone(DEFAULT_PREFS);
   }
 }
 

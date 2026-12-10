@@ -5,9 +5,10 @@ import { RECORD_STORES, validateRecord } from '../data/models.js';
 import { loadPrefs, savePrefs, DEFAULT_PREFS } from '../data/prefsStorage.js';
 import { emitChange } from '../data/repo.js';
 import { newId, nowIso } from '../data/ids.js';
+import { clone } from '../data/compat.js';
 
 export const BACKUP_APP = 'daily-planner';
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION = '1.2.1';
 const BACKED_UP_STORES = [...RECORD_STORES, 'perspectiveLog', 'alertState'];
 const KEEP_SNAPSHOTS = 3;
 
@@ -155,7 +156,7 @@ async function writeBackup(backup, mode) {
     }
   }
   await tx.done;
-  if (mode === 'replace') savePrefs({ ...structuredClone(DEFAULT_PREFS), ...backup.prefs });
+  if (mode === 'replace') savePrefs({ ...clone(DEFAULT_PREFS), ...backup.prefs });
   for (const s of BACKED_UP_STORES) emitChange(s);
 }
 

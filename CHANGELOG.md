@@ -2,6 +2,13 @@
 
 The same notes appear in the app under **What's new**.
 
+## 1.2.1 · December 2026 · Works on more phones
+
+### Fixes
+- Fixed a **blank white page** on older phones and browsers (for example iPhones on iOS 14 or 15). The app is now built so they can run it too.
+- If the app ever can't start, it now explains what to try instead of showing a blank page.
+- Checked in 20 languages and time zones, from Tokyo to São Paulo.
+
 ## 1.2 · December 2026 · Special days and calm touches
 
 ### Special days

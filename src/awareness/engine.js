@@ -7,6 +7,7 @@ import { birthdays, haventTalked } from './rules/people.js';
 import { billsDue } from './rules/bills.js';
 import { rainTomorrow } from './rules/weather.js';
 import { localDate } from './time.js';
+import { clone } from '../data/compat.js';
 
 export const RULES = [overdueTasks, followUpsDue, doubleBookings, upcomingEvents, birthdays, billsDue, waitingTooLong, haventTalked, unusualTomorrow, rainTomorrow];
 
@@ -44,7 +45,7 @@ function deepFreeze(o) {
 /** All alerts the rules suggest right now, without duplicates. */
 export function computeAlerts(data, now = new Date(), settings = {}) {
   // Rules get a frozen COPY: they can read everything and change nothing.
-  const snapshot = deepFreeze(structuredClone({
+  const snapshot = deepFreeze(clone({
     tasks: data.tasks ?? [], events: data.events ?? [], people: data.people ?? [],
     bills: data.bills ?? [], weather: data.weather ?? null, holidays: data.holidays ?? [],
   }));

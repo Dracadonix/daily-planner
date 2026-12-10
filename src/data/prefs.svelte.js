@@ -2,6 +2,7 @@
 import { localDate } from './ids.js';
 import { emitChange } from './repo.js';
 import { DEFAULT_PREFS, loadPrefs, savePrefs } from './prefsStorage.js';
+import { clone } from './compat.js';
 
 export { DEFAULT_PREFS };
 
@@ -14,7 +15,7 @@ export function persist() {
 }
 
 export function setPrefs(next) {
-  Object.assign(prefs, { ...structuredClone(DEFAULT_PREFS), ...next });
+  Object.assign(prefs, { ...clone(DEFAULT_PREFS), ...next });
   persist();
 }
 

@@ -1,8 +1,20 @@
 // Patch notes shown in the app under "What's new". Newest first.
 // Keep CHANGELOG.md in the repo in step with this.
-export const APP_VERSION_LABEL = '1.2';
+export const APP_VERSION_LABEL = '1.2.1';
 
 export const RELEASES = [
+  {
+    version: '1.2.1',
+    date: '2026-12-10',
+    title: 'Works on more phones',
+    sections: [
+      { heading: 'Fixes', items: [
+        'Fixed a blank white page on older phones and browsers (for example iPhones on iOS 14 or 15). The app is now built so they can run it too.',
+        'If the app ever can\'t start, it now explains what to try instead of showing a blank page.',
+        'Checked in 20 languages and time zones, from Tokyo to São Paulo.',
+      ] },
+    ],
+  },
   {
     version: '1.2',
     date: '2026-12-10',

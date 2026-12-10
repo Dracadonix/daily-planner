@@ -13,6 +13,30 @@
   </head>
   <body>
     <div id="app"></div>
+    <!-- If the app can't start (an old browser, or an error), show a friendly message instead of a blank page.
+         Plain old JavaScript on purpose, so it runs even where the app itself can't. -->
+    <div id="boot-fail" hidden style="max-width:30rem;margin:15vh auto;padding:1.5rem;font:16px/1.5 system-ui,sans-serif;color:#3b332b;background:#fffaf3;border:1px solid #e6dccd;border-radius:16px">
+      <h1 style="font-size:1.3rem;margin:0 0 .5rem">Sorry, Daily Planner couldn't start</h1>
+      <p style="margin:0 0 .75rem">This usually means the browser is out of date. Updating your phone or browser, or trying another browser (Chrome, Safari, Firefox), normally fixes it. Your saved things are safe on this device.</p>
+      <p style="margin:0 0 1rem"><button type="button" onclick="location.reload()" style="font:inherit;padding:.5rem 1rem;border-radius:999px;border:1px solid #c9b9a3;background:#fff">Try again</button></p>
+      <details><summary style="cursor:pointer">Details to send to whoever gave you this app</summary><pre id="boot-fail-detail" style="white-space:pre-wrap;font-size:.8rem"></pre></details>
+    </div>
+    <script>
+      (function () {
+        var shown = false;
+        function fail(msg) {
+          if (window.__dpStarted || shown) return;
+          shown = true;
+          var box = document.getElementById('boot-fail');
+          document.getElementById('boot-fail-detail').textContent = String(msg || 'The app did not start.') + '\n' + navigator.userAgent;
+          box.hidden = false;
+        }
+        window.__dpFail = fail;
+        window.addEventListener('error', function (e) { fail(e.message || (e.target && e.target.src ? 'Could not load ' + e.target.src : '')); }, true);
+        window.addEventListener('unhandledrejection', function (e) { fail(e.reason && (e.reason.stack || e.reason.message) || e.reason); });
+        setTimeout(function () { fail('The app did not start within 10 seconds.'); }, 10000);
+      })();
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
